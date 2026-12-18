@@ -1,0 +1,276 @@
+import { create } from 'zustand';
+import { combine, subscribeWithSelector, persist } from 'zustand/middleware';
+import { immer } from 'zustand/middleware/immer';
+import { current, produce } from 'immer';
+import _ from 'lodash';
+import random from 'random';
+
+import blindTypeDefinitionCollection from '#/definition/blindType.json';
+import handTypeDefinitionCollection from '#/definition/handType.json';
+
+/** @typedef {(state: object) => object} setType */
+
+const localStorageKey = process.env.npm_package_name;
+
+const rankLength = 13;
+
+const suitLength = 4;
+
+const localStorageItemGet = (/** @type {string} */ key) => {
+  return JSON.parse(localStorage.getItem(localStorageKey))?.state[key];
+};
+
+const cardGet = (
+  /** @type {number} */ suitIndex,
+  /** @type {number} */ _rankIndex,
+  /** @type {number} */ packIndex = _rankIndex + suitIndex * rankLength
+) => {
+  const suitIndexCollection = [suitIndex];
+
+  const suit = ['heart', 'club', 'diamond', 'spade'][suitIndexCollection[0]];
+
+  const rankIndex = _.isFinite(_rankIndex) ? _rankIndex + 1 : _rankIndex;
+
+  const rankIndexCollection = [
+    rankIndex,
+    ...(_rankIndex === rankLength - 1 ? [0] : [])
+  ];
+
+  const [rank, faceFlag, chip] = (() => {
+    const rankIndexFaceCardMinimum = 10;
+
+    switch (true) {
+      case rankIndex < rankIndexFaceCardMinimum:
+        return (() => {
+          const rank = rankIndex + 1;
+
+          return [rank, false, rank];
+        })();
+
+      case rankIndex < 13:
+        return [
+          ['jack', 'queen', 'king'][rankIndex - rankIndexFaceCardMinimum],
+          true,
+          rankIndexFaceCardMinimum
+        ];
+
+      case rankIndex === 13:
+        return ['Ace', false, rankIndexFaceCardMinimum + 1];
+
+      default:
+        return [undefined, false, 0];
+    }
+  })();
+
+  return {
+    id: packIndex,
+    packIndex,
+    rankIndex,
+    rankIndexCollection,
+    rank,
+    faceFlag,
+    chip,
+    suitIndex,
+    suitIndexCollection,
+    suit,
+    enhancementType: undefined,
+    editionType: undefined,
+    sealType: undefined,
+    faceDownFlag: false,
+    activeFlag: false,
+    scoringFlag: false,
+    entryFlag: false,
+    discardFlag: false,
+    playedFlag: false,
+    _rankIndex: rankIndex,
+    _suitIndex: suitIndex
+  };
+};
+
+const pack = Array.from({ length: suitLength }).flatMap((_, suitIndex) =>
+  Array.from({ length: rankLength }).map((_, rankIndex) =>
+    cardGet(suitIndex, rankIndex)
+  )
+);
+
+const seedGet = () => {
+  const collection = [
+    ...Array.from({ length: 10 }).map((_, index) => index),
+    ...Array.from({ length: 26 }).map((_, index) =>
+      String.fromCharCode(65 + index)
+    )
+  ];
+
+  return Array.from({ length: 8 }).reduce(
+    (memo) =>
+      `${memo}${collection[Math.floor(Math.random() * collection.length)]}`,
+    ''
+  );
+};
+
+const displayDimensionGet = () => {
+  const { innerWidth, innerHeight } = window;
+
+  return { width: innerWidth, height: innerHeight };
+};
+
+const displayDefinitionGet = () => {
+  return {
+    widthMaximum: 707,
+    dimension: displayDimensionGet()
+  };
+};
+
+const collectionSuffledGet = (
+  /** @type {object} */ collection,
+  /** @type {string} */ seed
+) => {
+  return random.clone(seed).shuffle(collection);
+};
+
+const handSortedGet = (
+  /** @type {number} */ handSortTypeIndex,
+  /** @type {ReturnType<typeof cardGet>[]} */ hand
+) => {
+  const keyCollection = ['rankIndexCollection', 'suitIndexCollection'];
+
+  const [partition, _partition] = _.partition(
+    hand,
+    ({ suitIndex, rankIndex }) => _.isFinite(suitIndex) && _.isFinite(rankIndex)
+  );
+
+  return [
+    ...partition.sort((a, b) => {
+      const fn = (/** @type {ReturnType<typeof cardGet>} */ object) => {
+        return object[keyCollection[handSortTypeIndex]][0];
+      };
+
+      const _fn = (/** @type {ReturnType<typeof cardGet>} */ object) =>
+        object[keyCollection[1 - handSortTypeIndex]][0];
+
+      const _collection = [a, b];
+
+      const collection = !handSortTypeIndex
+        ? _collection
+        : [..._collection].reverse();
+
+      return (
+        fn(collection[1]) - fn(collection[0]) ||
+        _fn(collection[0]) - _fn(collection[1])
+      );
+    }),
+    ..._partition
+  ];
+};
+
+const roundInitializedGet = (
+  /** @type {number} */ handSize,
+  /** @type {number} */ handSortTypeIndex,
+  /** @type {ReturnType<typeof cardGet>[]} */ pack,
+  /** @type {string} */ seed,
+  /** @type {number} */ index = 0
+) => {
+  const _deck = collectionSuffledGet(
+    pack,
+    `roundInitializedGet-${index}-${seed}`
+  ).map((card, deckIndex) => ({ ...card, deckIndex }));
+
+  const hand = handSortedGet(handSortTypeIndex, _deck.slice(0, handSize));
+
+  const deck = _deck.slice(handSize);
+
+  return {
+    index,
+    handPlayedCount: 0,
+    discardCount: 0,
+    deck,
+    hand,
+    handPlayed: undefined,
+    muck: undefined,
+    handTypeIndex: undefined
+  };
+};
+
+const stateInitializedGet = (/** @type {string} */ seed) => {
+  const handSize = 5;
+
+  const handSortTypeIndex = 0;
+
+  return {
+    displayDefinition: displayDefinitionGet(),
+    seed,
+    roundCountMaximum: 8 * blindTypeDefinitionCollection.length,
+    handPlayedCountMaximum: 4,
+    discardCardCountMaximum: 3,
+    discardCountMaximum: 4,
+    cash: 4,
+    handSize,
+    handSortTypeIndex,
+    pack,
+    handTypeStatusCollection: handTypeDefinitionCollection.map(({ id }) => ({
+      id,
+      level: 1,
+      count: 0
+    })),
+    round: roundInitializedGet(handSize, handSortTypeIndex, pack, seed),
+    redirect: undefined
+  };
+};
+
+const onWindowResizeHandle = (/** @type {setType} */ set) =>
+  set(
+    /** @type {setType} */
+    (state) => {
+      const { displayDefinition, ...rest } =
+        /** @type {ReturnType<typeof stateInitializedGet>} */ (current(state));
+
+      return /** @type {ReturnType<typeof stateInitializedGet>} */ ({
+        ...rest,
+        displayDefinition: produce((displayDefinition) => {
+          const rest = /** @type {ReturnType<typeof displayDefinitionGet>} */ (
+            current(displayDefinition)
+          );
+
+          return /** @type {ReturnType<typeof displayDefinitionGet>} */ ({
+            ...rest,
+            dimension: displayDimensionGet()
+          });
+        })(displayDefinition)
+      });
+    }
+  );
+
+const useStore = create(
+  persist(
+    subscribeWithSelector(
+      immer(
+        combine(
+          stateInitializedGet(localStorageItemGet('seed') || seedGet()),
+          (set) => ({
+            onWindowResizeHandle: () => onWindowResizeHandle(set)
+          })
+        )
+      )
+    ),
+    {
+      name: localStorageKey,
+      partialize: ({ displayDefinition, ...rest }) => rest
+    }
+  )
+);
+
+const _onWindowResizeHandle = () => {
+  const { getState } = useStore;
+
+  const { onWindowResizeHandle } = getState();
+
+  onWindowResizeHandle();
+};
+
+useStore.subscribe(() => {}, _onWindowResizeHandle, { fireImmediately: true });
+
+window.removeEventListener('resize', _onWindowResizeHandle);
+
+window.addEventListener('resize', _onWindowResizeHandle);
+
+export default useStore;

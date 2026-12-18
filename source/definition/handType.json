@@ -1,0 +1,50 @@
+[
+  {
+    "id": "trail",
+    "name": "Trail",
+    "chipBase": 100,
+    "chipUpgrade": 40,
+    "multiplierBase": 8,
+    "multiplierUpgrade": 4
+  },
+  {
+    "id": "pureSequence",
+    "name": "Pure Sequence",
+    "chipBase": 60,
+    "chipUpgrade": 35,
+    "multiplierBase": 7,
+    "multiplierUpgrade": 3
+  },
+  {
+    "id": "sequence",
+    "name": "Sequence",
+    "chipBase": 40,
+    "chipUpgrade": 25,
+    "multiplierBase": 4,
+    "multiplierUpgrade": 3
+  },
+  {
+    "id": "color",
+    "name": "Color",
+    "chipBase": 30,
+    "chipUpgrade": 15,
+    "multiplierBase": 4,
+    "multiplierUpgrade": 2
+  },
+  {
+    "id": "pair",
+    "name": "Pair",
+    "chipBase": 15,
+    "chipUpgrade": 15,
+    "multiplierBase": 2,
+    "multiplierUpgrade": 1
+  },
+  {
+    "id": "highCard",
+    "name": "High Card",
+    "chipBase": 5,
+    "chipUpgrade": 10,
+    "multiplierBase": 1,
+    "multiplierUpgrade": 1
+  }
+]

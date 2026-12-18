@@ -1,0 +1,813 @@
+{
+  "frames": {
+    "_playingCard-0": {
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-1": {
+      "frame": {
+        "x": 71,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-2": {
+      "frame": {
+        "x": 142,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-3": {
+      "frame": {
+        "x": 213,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-4": {
+      "frame": {
+        "x": 284,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-stone": {
+      "frame": {
+        "x": 355,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-gold": {
+      "frame": {
+        "x": 426,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-7": {
+      "frame": {
+        "x": 0,
+        "y": 95,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-combo": {
+      "frame": {
+        "x": 71,
+        "y": 95,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-mult": {
+      "frame": {
+        "x": 142,
+        "y": 95,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-wild": {
+      "frame": {
+        "x": 213,
+        "y": 95,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-lucky": {
+      "frame": {
+        "x": 284,
+        "y": 95,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-glass": {
+      "frame": {
+        "x": 355,
+        "y": 95,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-steel": {
+      "frame": {
+        "x": 426,
+        "y": 95,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-14": {
+      "frame": {
+        "x": 0,
+        "y": 190,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-15": {
+      "frame": {
+        "x": 71,
+        "y": 190,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-16": {
+      "frame": {
+        "x": 142,
+        "y": 190,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-17": {
+      "frame": {
+        "x": 213,
+        "y": 190,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-18": {
+      "frame": {
+        "x": 284,
+        "y": 190,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-19": {
+      "frame": {
+        "x": 355,
+        "y": 190,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-20": {
+      "frame": {
+        "x": 426,
+        "y": 190,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-21": {
+      "frame": {
+        "x": 0,
+        "y": 285,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-22": {
+      "frame": {
+        "x": 71,
+        "y": 285,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-23": {
+      "frame": {
+        "x": 142,
+        "y": 285,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-24": {
+      "frame": {
+        "x": 213,
+        "y": 285,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-25": {
+      "frame": {
+        "x": 284,
+        "y": 285,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-26": {
+      "frame": {
+        "x": 355,
+        "y": 285,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-27": {
+      "frame": {
+        "x": 426,
+        "y": 285,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-28": {
+      "frame": {
+        "x": 0,
+        "y": 380,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-29": {
+      "frame": {
+        "x": 71,
+        "y": 380,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-30": {
+      "frame": {
+        "x": 142,
+        "y": 380,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-31": {
+      "frame": {
+        "x": 213,
+        "y": 380,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-32": {
+      "frame": {
+        "x": 284,
+        "y": 380,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-33": {
+      "frame": {
+        "x": 355,
+        "y": 380,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-34": {
+      "frame": {
+        "x": 426,
+        "y": 380,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-gold-seal": {
+      "frame": {
+        "x": 142,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-purple-seal": {
+      "frame": {
+        "x": 284,
+        "y": 380,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-red-seal": {
+      "frame": {
+        "x": 355,
+        "y": 380,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-blue-seal": {
+      "frame": {
+        "x": 426,
+        "y": 380,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    },
+    "_playingCard-bonus": {
+      "frame": {
+        "x": 71,
+        "y": 95,
+        "w": 71,
+        "h": 95
+      },
+      "rotated": false,
+      "trimmed": false,
+      "spriteSourceSize": {
+        "x": 0,
+        "y": 0,
+        "w": 71,
+        "h": 95
+      },
+      "sourceSize": {
+        "w": 71,
+        "h": 95
+      }
+    }
+  },
+  "meta": {
+    "image": "_playingCards.png",
+    "format": "RGBA8888",
+    "size": {
+      "w": 497,
+      "h": 475
+    },
+    "scale": "1"
+  }
+}
