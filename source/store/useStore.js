@@ -6,6 +6,7 @@ import _ from 'lodash';
 import random from 'random';
 
 import blindTypeDefinitionCollection from '#/definition/blindType.json';
+import bossBlindTypeDefinitionCollection from '#/definition/bossBlindType.json';
 import handTypeDefinitionCollection from '#/definition/handType.json';
 
 /** @typedef {(state: object) => object} setType */
@@ -164,6 +165,7 @@ const handSortedGet = (
 };
 
 const roundInitializedGet = (
+  /** @type {number} */ anteIndex,
   /** @type {number} */ handSize,
   /** @type {number} */ handSortTypeIndex,
   /** @type {ReturnType<typeof cardGet>[]} */ pack,
@@ -172,7 +174,7 @@ const roundInitializedGet = (
 ) => {
   const _deck = collectionSuffledGet(
     pack,
-    `roundInitializedGet-${index}-${seed}`
+    `roundInitializedGet-${anteIndex}-${index}-${seed}`
   ).map((card, deckIndex) => ({ ...card, deckIndex }));
 
   const hand = handSortedGet(handSortTypeIndex, _deck.slice(0, handSize));
@@ -191,10 +193,87 @@ const roundInitializedGet = (
   };
 };
 
+const bossBlindTypeIndexGet = (
+  /** @type {number} */ anteIndex,
+  /** @type {number[]} */ bossBlindTypeIndexCollection,
+  /** @type {string} */ seed
+) => {
+  const anteWin = 7;
+
+  const _showdownFlag = anteIndex % (anteWin + 1) === anteWin;
+
+  const collection = bossBlindTypeDefinitionCollection.reduce(
+    (memo, { showdownFlag, anteMinimum }, index) => {
+      const eligibleFlag = _showdownFlag
+        ? showdownFlag
+        : !showdownFlag && anteMinimum - 1 <= anteIndex;
+
+      return eligibleFlag ? [...memo, index] : memo;
+    },
+    /** @type {number[]} */ ([])
+  );
+
+  const countMap = _.countBy(bossBlindTypeIndexCollection);
+
+  const minCount = _.min(collection.map((index) => countMap[index] ?? 0));
+
+  return random
+    .clone(`bossBlindTypeIndexGet-${anteIndex}-${seed}`)
+    .choice(collection.filter((index) => (countMap[index] ?? 0) === minCount));
+};
+
+const roundHandSizeGet = (
+  /** @type {number} */ handSize,
+  /** @type {number} */ roundIndex,
+  /** @type {number} */ bossBlindTypeIndex
+) => {
+  const bossBlindFlag = roundIndex === blindTypeDefinitionCollection.length - 1;
+
+  switch (true) {
+    case bossBlindFlag && bossBlindTypeIndex === 12:
+      return Math.max(1, handSize - 1);
+
+    default:
+      return handSize;
+  }
+};
+
+const anteInitializedGet = (
+  /** @type {number} */ handSize,
+  /** @type {number} */ handSortTypeIndex,
+  /** @type {ReturnType<typeof cardGet>[]} */ pack,
+  /** @type {string} */ seed,
+  /** @type {number} */ index = 0,
+  /** @type {number[]} */ bossBlindTypeIndexCollection = []
+) => {
+  const bossBlindTypeIndex = bossBlindTypeIndexGet(
+    index,
+    bossBlindTypeIndexCollection,
+    seed
+  );
+
+  const roundIndex = 0;
+
+  return {
+    index,
+    bossBlindTypeIndex,
+    round: roundInitializedGet(
+      index,
+      roundHandSizeGet(handSize, roundIndex, bossBlindTypeIndex),
+      handSortTypeIndex,
+      pack,
+      seed,
+      roundIndex
+    )
+  };
+};
+
 const stateInitializedGet = (/** @type {string} */ seed) => {
   const handSize = 5;
 
   const handSortTypeIndex = 0;
+
+  const ante = anteInitializedGet(handSize, handSortTypeIndex, pack, seed);
 
   return {
     displayDefinition: displayDefinitionGet(),
@@ -212,11 +291,11 @@ const stateInitializedGet = (/** @type {string} */ seed) => {
       level: 1,
       count: 0
     })),
-    round: roundInitializedGet(handSize, handSortTypeIndex, pack, seed),
-    bossBlindTypeIndex: 0,
-    won: false,
-    shop: false,
-    redirect: undefined
+    ante,
+    wonFlag: false,
+    shopFlag: false,
+    redirect: undefined,
+    bossBlindTypeIndexCollection: [ante.bossBlindTypeIndex]
   };
 };
 

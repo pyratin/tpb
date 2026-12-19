@@ -13,11 +13,11 @@ import resolveBackground from './resolveBackground';
  * @returns {import('react').ReactElement} Rendered background layout container.
  */
 const Background = ({
-  won,
-  shop,
-  bossBlind,
+  wonFlag,
+  shopFlag,
+  bossBlindFlag,
   bossBlindTypeIndex,
-  reducedMotion,
+  reducedMotionFlag,
   primaryColor,
   secondaryColor,
   tertiaryColor,
@@ -32,11 +32,11 @@ const Background = ({
   const resolved = useMemo(
     () =>
       resolveBackground({
-        won,
-        shop,
-        bossBlind,
+        wonFlag,
+        shopFlag,
+        bossBlindFlag,
         bossBlindTypeIndex,
-        reducedMotion,
+        reducedMotionFlag,
         primaryColor,
         secondaryColor,
         tertiaryColor,
@@ -47,11 +47,11 @@ const Background = ({
         alpha
       }),
     [
-      won,
-      shop,
-      bossBlind,
+      wonFlag,
+      shopFlag,
+      bossBlindFlag,
       bossBlindTypeIndex,
-      reducedMotion,
+      reducedMotionFlag,
       primaryColor,
       secondaryColor,
       tertiaryColor,

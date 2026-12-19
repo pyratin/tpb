@@ -7,24 +7,33 @@ import useStore from '#/store/useStore';
 import Application_ from './Application_';
 
 const Route_ = () => {
-  const { roundIndex, bossBlindTypeIndex, won, shop } = useStore(
-    useShallow(({ round: { index }, bossBlindTypeIndex, won, shop }) => ({
-      roundIndex: index,
-      bossBlindTypeIndex,
-      won,
-      shop
-    }))
+  const { roundIndex, bossBlindTypeIndex, wonFlag, shopFlag } = useStore(
+    useShallow(
+      ({
+        ante: {
+          bossBlindTypeIndex,
+          round: { index }
+        },
+        wonFlag,
+        shopFlag
+      }) => ({
+        roundIndex: index,
+        bossBlindTypeIndex,
+        wonFlag,
+        shopFlag
+      })
+    )
   );
 
-  const bossBlind = roundIndex % blindTypeDefinitionCollection.length === 2;
+  const bossBlindFlag = roundIndex === blindTypeDefinitionCollection.length - 1;
 
   return (
     <Application_>
       <Background
-        bossBlind={bossBlind}
+        bossBlindFlag={bossBlindFlag}
         bossBlindTypeIndex={bossBlindTypeIndex}
-        won={won}
-        shop={shop}
+        wonFlag={wonFlag}
+        shopFlag={shopFlag}
       />
 
       <Outlet />

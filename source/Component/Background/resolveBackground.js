@@ -70,11 +70,11 @@ const lighten = (color, percent) => {
 
 /**
  * @typedef {object} BackgroundKeywords
- * @property {boolean} [won] Game won state.
- * @property {boolean} [shop] Shop state.
- * @property {boolean} [bossBlind] Active boss blind state.
+ * @property {boolean} [wonFlag] Game won state.
+ * @property {boolean} [shopFlag] Shop state.
+ * @property {boolean} [bossBlindFlag] Active boss blind state.
  * @property {number} [bossBlindTypeIndex] Index into bossBlindType.json.
- * @property {boolean} [reducedMotion] Disables swirl spin when true.
+ * @property {boolean} [reducedMotionFlag] Disables swirl spin when true.
  * @property {number|string|number[]} [primaryColor] Direct primary color override.
  * @property {number|string|number[]|null} [secondaryColor] Direct secondary color override.
  * @property {number|string|number[]|null} [tertiaryColor] Direct tertiary color override.
@@ -91,23 +91,23 @@ const lighten = (color, percent) => {
  * @returns {import('./BackgroundShader').BackgroundShaderOptions} Resolved shader options.
  */
 const resolveBackground = ({
-  won = false,
-  shop = false,
-  bossBlind = false,
+  wonFlag = false,
+  shopFlag = false,
+  bossBlindFlag = false,
   bossBlindTypeIndex = 0,
-  reducedMotion = false,
+  reducedMotionFlag = false,
   ...overrides
 } = {}) => {
   const { palette, preset } = backgroundPreset;
 
   let base;
-  if (won) {
+  if (wonFlag) {
     base = preset.won;
-  } else if (shop) {
+  } else if (shopFlag) {
     base = preset.shop;
-  } else if (bossBlind) {
+  } else if (bossBlindFlag) {
     const boss = bossBlindTypeCollection[bossBlindTypeIndex] ?? bossBlindTypeCollection[0];
-    if (boss.showdown) {
+    if (boss.showdownFlag) {
       base = {
         ...preset.default,
         primaryColor: palette.blue,
@@ -119,8 +119,8 @@ const resolveBackground = ({
     } else {
       base = {
         ...preset.default,
-        primaryColor: lighten(mixColors(boss.bossColour, palette.black, 0.3), 0.1),
-        secondaryColor: boss.bossColour,
+        primaryColor: lighten(mixColors(boss.bossColor, palette.black, 0.3), 0.1),
+        secondaryColor: boss.bossColor,
         tertiaryColor: null,
         contrast: 2.0,
         spinAmount: 0.3
@@ -135,7 +135,7 @@ const resolveBackground = ({
     if (value !== undefined) resolved[key] = value;
   }
 
-  if (reducedMotion) resolved.spinAmount = 0;
+  if (reducedMotionFlag) resolved.spinAmount = 0;
 
   return resolved;
 };
