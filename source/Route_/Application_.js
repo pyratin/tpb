@@ -28,7 +28,7 @@ const LayoutContainer_ = ({ displayDimension, children }) => {
     <pixiLayoutContainer
       layout={{
         flex: 1,
-        borderWidth: 1,
+        borderWidth: 0,
         borderColor: 0xff0000
       }}
     >

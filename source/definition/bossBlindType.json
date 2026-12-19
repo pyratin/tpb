@@ -1,0 +1,254 @@
+[
+  {
+    "id": "bl_hook",
+    "name": "The Hook",
+    "bossColour": "#a84024",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 1
+  },
+  {
+    "id": "bl_ox",
+    "name": "The Ox",
+    "bossColour": "#b95b08",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 6
+  },
+  {
+    "id": "bl_house",
+    "name": "The House",
+    "bossColour": "#5186a8",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 2
+  },
+  {
+    "id": "bl_wall",
+    "name": "The Wall",
+    "bossColour": "#8a59a5",
+    "showdown": false,
+    "mult": 4,
+    "dollars": 5,
+    "minAnte": 2
+  },
+  {
+    "id": "bl_wheel",
+    "name": "The Wheel",
+    "bossColour": "#50bf7c",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 2
+  },
+  {
+    "id": "bl_arm",
+    "name": "The Arm",
+    "bossColour": "#6865f3",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 2
+  },
+  {
+    "id": "bl_club",
+    "name": "The Club",
+    "bossColour": "#b9cb92",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 1
+  },
+  {
+    "id": "bl_fish",
+    "name": "The Fish",
+    "bossColour": "#3e85bd",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 2
+  },
+  {
+    "id": "bl_psychic",
+    "name": "The Psychic",
+    "bossColour": "#efc03c",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 1
+  },
+  {
+    "id": "bl_goad",
+    "name": "The Goad",
+    "bossColour": "#b95c96",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 1
+  },
+  {
+    "id": "bl_water",
+    "name": "The Water",
+    "bossColour": "#c6e0eb",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 2
+  },
+  {
+    "id": "bl_window",
+    "name": "The Window",
+    "bossColour": "#a9a295",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 1
+  },
+  {
+    "id": "bl_manacle",
+    "name": "The Manacle",
+    "bossColour": "#575757",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 1
+  },
+  {
+    "id": "bl_eye",
+    "name": "The Eye",
+    "bossColour": "#4b71e4",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 3
+  },
+  {
+    "id": "bl_mouth",
+    "name": "The Mouth",
+    "bossColour": "#ae718e",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 2
+  },
+  {
+    "id": "bl_plant",
+    "name": "The Plant",
+    "bossColour": "#709284",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 4
+  },
+  {
+    "id": "bl_serpent",
+    "name": "The Serpent",
+    "bossColour": "#439a4f",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 5
+  },
+  {
+    "id": "bl_pillar",
+    "name": "The Pillar",
+    "bossColour": "#7e6752",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 1
+  },
+  {
+    "id": "bl_needle",
+    "name": "The Needle",
+    "bossColour": "#5c6e31",
+    "showdown": false,
+    "mult": 1,
+    "dollars": 5,
+    "minAnte": 2
+  },
+  {
+    "id": "bl_head",
+    "name": "The Head",
+    "bossColour": "#ac9db4",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 1
+  },
+  {
+    "id": "bl_tooth",
+    "name": "The Tooth",
+    "bossColour": "#b52d2d",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 3
+  },
+  {
+    "id": "bl_flint",
+    "name": "The Flint",
+    "bossColour": "#e56a2f",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 2
+  },
+  {
+    "id": "bl_mark",
+    "name": "The Mark",
+    "bossColour": "#6a3847",
+    "showdown": false,
+    "mult": 2,
+    "dollars": 5,
+    "minAnte": 2
+  },
+  {
+    "id": "bl_final_acorn",
+    "name": "Amber Acorn",
+    "bossColour": "#fda200",
+    "showdown": true,
+    "mult": 2,
+    "dollars": 8,
+    "minAnte": 8
+  },
+  {
+    "id": "bl_final_leaf",
+    "name": "Verdant Leaf",
+    "bossColour": "#56a786",
+    "showdown": true,
+    "mult": 2,
+    "dollars": 8,
+    "minAnte": 8
+  },
+  {
+    "id": "bl_final_vessel",
+    "name": "Violet Vessel",
+    "bossColour": "#8a71e1",
+    "showdown": true,
+    "mult": 6,
+    "dollars": 8,
+    "minAnte": 8
+  },
+  {
+    "id": "bl_final_heart",
+    "name": "Crimson Heart",
+    "bossColour": "#ac3232",
+    "showdown": true,
+    "mult": 2,
+    "dollars": 8,
+    "minAnte": 8
+  },
+  {
+    "id": "bl_final_bell",
+    "name": "Cerulean Bell",
+    "bossColour": "#009cfd",
+    "showdown": true,
+    "mult": 2,
+    "dollars": 8,
+    "minAnte": 8
+  }
+]

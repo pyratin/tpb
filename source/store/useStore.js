@@ -213,6 +213,9 @@ const stateInitializedGet = (/** @type {string} */ seed) => {
       count: 0
     })),
     round: roundInitializedGet(handSize, handSortTypeIndex, pack, seed),
+    bossBlindTypeIndex: 0,
+    won: false,
+    shop: false,
     redirect: undefined
   };
 };

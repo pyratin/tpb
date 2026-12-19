@@ -1,0 +1,41 @@
+{
+  "palette": {
+    "black": "#374244",
+    "blue": "#009dff",
+    "red": "#fe5f55",
+    "smallBlind": "#50846e",
+    "won": "#4f6367"
+  },
+  "preset": {
+    "default": {
+      "primaryColor": "#50846e",
+      "secondaryColor": null,
+      "tertiaryColor": null,
+      "contrast": 1.0,
+      "spinAmount": 0.0,
+      "speed": 1.0,
+      "scale": 1.0,
+      "alpha": 1.0
+    },
+    "shop": {
+      "primaryColor": "#50846e",
+      "secondaryColor": null,
+      "tertiaryColor": null,
+      "contrast": 1.0,
+      "spinAmount": 0.0,
+      "speed": 1.0,
+      "scale": 1.0,
+      "alpha": 1.0
+    },
+    "won": {
+      "primaryColor": "#4f6367",
+      "secondaryColor": null,
+      "tertiaryColor": null,
+      "contrast": 1.0,
+      "spinAmount": 0.0,
+      "speed": 1.0,
+      "scale": 1.0,
+      "alpha": 1.0
+    }
+  }
+}
