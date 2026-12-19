@@ -4,9 +4,11 @@ import { immer } from 'zustand/middleware/immer';
 import { current, produce } from 'immer';
 import _ from 'lodash';
 import random from 'random';
+import { Assets } from 'pixi.js';
 
 import blindTypeDefinitionCollection from '#/definition/blindType.json';
 import bossBlindTypeDefinitionCollection from '#/definition/bossBlindType.json';
+import bundleDefinition from '#/definition/bundle.json';
 import handTypeDefinitionCollection from '#/definition/handType.json';
 
 /** @typedef {(state: object) => object} setType */
@@ -268,7 +270,45 @@ const anteInitializedGet = (
   };
 };
 
-const stateInitializedGet = (/** @type {string} */ seed) => {
+const bundleInitializedGet = async () => {
+  Assets.init({
+    manifest: {
+      bundles: Object.entries(bundleDefinition).map(([name, value]) => ({
+        name,
+        assets: value.map(({ alias, src, extension, ...rest }) => ({
+          ...rest,
+          alias,
+          src: `/asset/${src}/${alias}.${extension}`
+        }))
+      }))
+    }
+  });
+
+  const entryCollection = await Promise.all(
+    Object.entries(bundleDefinition).map(async ([name, value]) => {
+      const bundle = await Assets.loadBundle(name);
+
+      return value.map(({ alias, extension }) => [
+        alias,
+        (() => {
+          const asset = bundle[alias];
+
+          switch (extension) {
+            case 'json':
+              return asset.textures;
+
+            default:
+              return asset;
+          }
+        })()
+      ]);
+    })
+  );
+
+  return Object.fromEntries(entryCollection.flat());
+};
+
+const stateInitializedGet = async (/** @type {string} */ seed) => {
   const handSize = 5;
 
   const handSortTypeIndex = 0;
@@ -277,6 +317,7 @@ const stateInitializedGet = (/** @type {string} */ seed) => {
 
   return {
     displayDefinition: displayDefinitionGet(),
+    bundle: await bundleInitializedGet(),
     seed,
     roundCountMaximum: 8 * blindTypeDefinitionCollection.length,
     handPlayedCountMaximum: 4,
@@ -304,9 +345,11 @@ const onWindowResizeHandle = (/** @type {setType} */ set) =>
     /** @type {setType} */
     (state) => {
       const { displayDefinition, ...rest } =
-        /** @type {ReturnType<typeof stateInitializedGet>} */ (current(state));
+        /** @type {Awaited<ReturnType<typeof stateInitializedGet>>} */ (
+          current(state)
+        );
 
-      return /** @type {ReturnType<typeof stateInitializedGet>} */ ({
+      return /** @type {Awaited<ReturnType<typeof stateInitializedGet>>} */ ({
         ...rest,
         displayDefinition: produce((displayDefinition) => {
           const rest = /** @type {ReturnType<typeof displayDefinitionGet>} */ (
@@ -327,7 +370,7 @@ const useStore = create(
     subscribeWithSelector(
       immer(
         combine(
-          stateInitializedGet(localStorageItemGet('seed') || seedGet()),
+          await stateInitializedGet(localStorageItemGet('seed') || seedGet()),
           (set) => ({
             onWindowResizeHandle: () => onWindowResizeHandle(set)
           })
@@ -336,7 +379,7 @@ const useStore = create(
     ),
     {
       name: localStorageKey,
-      partialize: ({ displayDefinition, ...rest }) => rest
+      partialize: ({ displayDefinition, bundle, ...rest }) => rest
     }
   )
 );
